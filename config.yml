@@ -1,0 +1,64 @@
+token: "****************"
+url: "https://lichess.org/"
+
+engine:
+  dir: "."
+  name: "run_engine.bat"  # Points to your bat file
+  protocol: "uci"         # The standard protocol
+
+abort_time: 30
+fake_think_time: false
+rate_limiting_delay: 0
+move_overhead: 2000
+max_takebacks_accepted: 0
+quit_after_all_games_finish: false
+
+correspondence:
+  move_time: 60
+  checkin_period: 300
+  disconnect_time: 150
+  ponder: false
+
+challenge:
+  concurrency: 1
+  sort_by: "best"
+  preference: "none"
+  accept_bot: true
+  only_bot: false
+  max_increment: 20
+  min_increment: 0
+  max_base: 1800
+  min_base: 0
+  max_days: 14
+  min_days: 1
+  variants:
+    - standard
+  time_controls:
+    - bullet
+    - blitz
+    - rapid
+    - classical
+  modes:
+    - casual
+    - rated
+  bullet_requires_increment: false
+  max_simultaneous_games_per_user: 5
+
+greeting:
+  hello: "Hi! I'm {me}. Ready!"
+  goodbye: "GG!"
+  hello_spectators: "Hi!"
+  goodbye_spectators: "Bye!"
+
+matchmaking:
+  allow_matchmaking: false
+  allow_during_games: false
+  challenge_variant: "random"
+  challenge_timeout: 30
+  challenge_initial_time: [60, 180]
+  challenge_increment: [1, 2]
+  opponent_rating_difference: 300
+  rating_preference: "none"
+  challenge_mode: "random"
+  challenge_filter: none
+  include_challenge_block_list: false
